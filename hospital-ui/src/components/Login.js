@@ -27,20 +27,20 @@ function Login({ onLoginSuccess }) {
 
         try {
             if (isLogin) {
-                // Login
+                
                 const response = await authAPI.login({
                     username: formData.username,
                     password: formData.password,
                 });
 
-                // Store token and user data
+                
                 localStorage.setItem('token', response.data.token);
                 localStorage.setItem('username', response.data.username);
                 localStorage.setItem('role', response.data.role);
 
                 onLoginSuccess();
             } else {
-                // Register
+                
                 await authAPI.register(formData);
                 setIsLogin(true);
                 setError('Registration successful! Please login.');

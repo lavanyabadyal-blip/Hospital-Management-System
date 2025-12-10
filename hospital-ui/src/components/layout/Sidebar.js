@@ -23,7 +23,7 @@ function Sidebar({ role }) {
         { path: '/settings', icon: MdSettings, label: 'Settings', roles: ['ADMIN'] },
     ];
 
-    // Filter items based on user role
+    
     const menuItems = allMenuItems.filter(item => item.roles.includes(role));
 
     return (
